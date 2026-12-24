@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>EP01 芯片突围 · 渲染引擎</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #04060a; overflow: hidden; }
+  #stage { display: block; width: 1280px; height: 720px; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 6px 12px; background: rgba(0,0,0,.6);
+         color: #9aa3b4; font: 12px/1.4 Consolas, monospace; display: flex; gap: 12px; align-items: center; }
+  #bar input { flex: 1; }
+  body.capture #bar { display: none; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<div id="bar">
+  <span id="time">0.00</span>
+  <input id="seek" type="range" min="0" max="192" step="0.0333" value="0">
+  <button id="play">播放</button>
+</div>
+
+<script src="data/world.js"></script>
+<script src="data/eu.js"></script>
+<script src="data/jp.js"></script>
+<script src="data/kr.js"></script>
+<script src="data/gs.js"></script>
+<script src="data/usa.js"></script>
+<script src="data/china.js"></script>
+<script src="flags.js"></script>
+<script src="places.js"></script>
+<script src="timeline.js"></script>
+<script src="engine.js"></script>
+<script>
+(function () {
+  const params = new URLSearchParams(location.search);
+  if (params.has('capture')) document.body.classList.add('capture');
+  const seek = document.getElementById('seek');
+  const label = document.getElementById('time');
+  const btn = document.getElementById('play');
+  let playing = false, t = 0, last = 0;
+  const DUR = window.TL.duration;
+  function show(v) {
+    t = Math.max(0, Math.min(DUR, v));
+    window.renderAt(t);
+    label.textContent = t.toFixed(2) + 's';
+    seek.value = t;
+  }
+  seek.addEventListener('input', () => show(parseFloat(seek.value)));
+  btn.addEventListener('click', () => {
+    playing = !playing; btn.textContent = playing ? '暂停' : '播放'; last = performance.now();
+    if (playing) requestAnimationFrame(loop);
+  });
+  function loop(now) {
+    if (!playing) return;
+    show(t + (now - last) / 1000); last = now;
+    if (t >= DUR) { playing = false; btn.textContent = '播放'; return; }
+    requestAnimationFrame(loop);
+  }
+  window.addEventListener('load', () => {
+    seek.max = String(DUR);
+    show(parseFloat(params.get('t') || '0'));
+  });
+})();
+</script>
+</body>
+</html>

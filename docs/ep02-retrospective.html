@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=750">
+<title>EP02 人造太阳 · 制作复盘图文</title>
+<style>
+  :root{
+    --bg:#05070c; --bg2:#0a0e17; --line:rgba(255,255,255,.10);
+    --txt:#e9edf4; --sub:#9aa6ba; --dim:#667089;
+    --red:#e5484d; --amber:#f5a524; --cyan:#45b6cc; --purple:#a78bfa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);}
+  body{
+    width:750px; margin:0 auto; color:var(--txt);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    font-size:24px; line-height:1.78; letter-spacing:.2px;
+    background:
+      radial-gradient(600px 420px at 85% -5%, rgba(229,72,77,.16), transparent 65%),
+      radial-gradient(520px 380px at -10% 22%, rgba(69,130,255,.10), transparent 65%),
+      var(--bg);
+  }
+  .wrap{padding:56px 36px 72px;}
+  .kicker{display:inline-flex;align-items:center;gap:12px;font-size:18px;letter-spacing:2px;color:var(--red);
+    border:1px solid rgba(229,72,77,.45);border-radius:4px;padding:6px 14px;background:rgba(229,72,77,.10)}
+  h1{font-size:58px;line-height:1.22;letter-spacing:1px;margin:26px 0 18px;font-weight:800}
+  h1 em{font-style:normal;color:var(--amber)}
+  .lead{font-size:26px;color:var(--sub);line-height:1.7}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 8px}
+  .stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 10px;text-align:center}
+  .stat b{display:block;font-size:34px;color:var(--amber);font-weight:800;line-height:1.1;font-family:Consolas,monospace}
+  .stat span{font-size:15px;color:var(--dim);letter-spacing:1px}
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:44px 0}
+  h2{font-size:36px;line-height:1.4;font-weight:800;margin:8px 0 18px}
+  h2 .no{font-family:Consolas,monospace;font-size:20px;color:var(--red);letter-spacing:2px;display:block;margin-bottom:6px}
+  p{margin:14px 0}
+  .muted{color:var(--sub)}
+  .hl{color:var(--amber);font-weight:700}
+  .hl2{color:#ff8686;font-weight:700}
+  figure{margin:24px 0 8px}
+  figure img{display:block;width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:0 18px 46px rgba(0,0,0,.55)}
+  figcaption{font-size:16px;color:var(--dim);margin-top:10px;padding-left:10px;border-left:3px solid var(--red);line-height:1.6}
+  blockquote{margin:26px 0;padding:20px 22px;border-left:4px solid var(--amber);
+    background:rgba(245,165,36,.07);border-radius:0 10px 10px 0;font-size:25px;line-height:1.65}
+  blockquote span{display:block;font-size:16px;color:var(--dim);margin-top:8px;letter-spacing:1px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+  .card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .card h4{font-size:20px;color:var(--red);letter-spacing:1px;margin-bottom:8px}
+  .card p{font-size:19px;color:var(--sub);margin:0;line-height:1.7}
+  ul{margin:14px 0 14px 26px}
+  li{margin:8px 0;color:var(--sub)}
+  li b{color:var(--txt)}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:19px}
+  th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--dim);font-weight:500;font-size:16px;letter-spacing:1px}
+  td b{color:var(--amber);font-weight:700}
+  .end{margin-top:46px;padding-top:30px;border-top:1px solid var(--line);color:var(--dim);font-size:18px;line-height:1.8}
+  .end strong{color:var(--txt);font-weight:700}
+  .tag{display:inline-block;font-size:15px;color:var(--cyan);border:1px solid rgba(69,182,204,.4);
+    border-radius:20px;padding:3px 12px;margin-right:8px;vertical-align:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">EP02 · 制作复盘</div>
+  <h1>假如中国先<br>点亮<em>人造太阳</em></h1>
+  <p class="lead">一支 6:00 的架空推演视频，没有演员、没有素材库、没有剪辑软件——10800 帧全部由代码逐帧画出。</p>
+
+  <div class="stats">
+    <div class="stat"><b>6:00</b><span>时长</span></div>
+    <div class="stat"><b>80</b><span>条对白</span></div>
+    <div class="stat"><b>18</b><span>张卡片</span></div>
+    <div class="stat"><b>16</b><span>条示意层</span></div>
+  </div>
+
+  <figure>
+    <img src="assets/01_开场_合肥_环形装置.jpg" alt="EP02 开场画面">
+    <figcaption>开场 · 合肥 · 环形装置示意面板（面板在左时地图自动右移 200px，HUD 日期行淡出）</figcaption>
+  </figure>
+
+  <div class="rule"></div>
+
+  <h2><span class="no">01 / 起点</span>先复刻，再换题</h2>
+  <p>第一支片子《芯片突围》从一条 225 秒的微信视频开始。评估了两条路：现成的 <span class="muted">history-sim-video</span> 地图引擎，或者 Manim / Remotion 重写。最后选了前者——<span class="hl">Canvas 逐帧渲染，画面是时间 t 的纯函数</span>，任意时刻可抽帧验收。</p>
+  <p>封装成 Skill 之后，第二支换了题：可控核聚变。理由是它足够反常识——如果 2040 年电价是「一分钱一度」，世界会怎样？</p>
+
+  <div class="rule"></div>
+
+  <h2><span class="no">02 / 剧本</span>三个回旋镖，一条暗线</h2>
+  <p>6 分钟按 11 幕排。主命题是核聚变，暗线是高温超导（2026.12《自然》14℃ 高压超导），让科技树有分支感。</p>
+  <p>最大的爽点来自<span class="hl2">立 flag → 回旋镖</span>：</p>
+  <blockquote>「可控核聚变，永远还差三十年。」<br>——直到 Q 过 1，开关合上，灯亮。<span>布鲁塞尔 2026 → 合肥 2030</span></blockquote>
+  <figure>
+    <img src="assets/05_Q曲线_并网.jpg" alt="Q 曲线并网">
+    <figcaption>Q 从 0.04 升到 1.30，跨过 Q=1 虚线的那一拍，并网开关合上 + 全片白闪</figcaption>
+  </figure>
+
+  <div class="rule"></div>
+
+  <h2><span class="no">03 / 包装</span>不是地图不酷，是「内容没演示」</h2>
+  <p>第一版交付后收到三连反馈：14 字限制太死、异地说话没表现、场景静止。改完第二轮，才被点醒：</p>
+  <blockquote>「台词已经点明是哪些东西——壁、钨、第一炉——画面却还在合肥这张地图上，没有相关演示。这不是合格的包装。」<span>用户反馈</span></blockquote>
+  <p>于是有了左侧示意层（demos）：<span class="tag">真空室剖面</span><span class="tag">第一壁材料</span><span class="tag">氚库存</span><span class="tag">胶带自产</span><span class="tag">TBR 自持</span>……台词讲到什么，面板就演示什么。</p>
+  <div class="pair">
+    <figure>
+      <img src="assets/04_真空室_烧穿换壁.jpg" alt="真空室剖面">
+      <figcaption>tokamak：磁体 → 钨瓦 → 等离子体 → 破裂 → 烧穿 → 换壁</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/06_第一壁_材料断供.jpg" alt="第一壁材料">
+      <figcaption>firstwall：钨 / 钢 / 铍 清单 → 断供 → 报废</figcaption>
+    </figure>
+  </div>
+  <p>三个细节让面板「长」进画面：面板激活时<span class="hl">地图自动右移 200px</span>、HUD 日期行淡出；面板与窗格互斥避让；每个动作对一句台词的开口时刻。</p>
+
+  <div class="rule"></div>
+
+  <h2><span class="no">04 / 国旗</span>一次被否掉的方案</h2>
+  <p>先试过把透明国旗铺在国家版图上：中国红、欧盟蓝、美国星条。看完 v4，只留了一句话：</p>
+  <blockquote>「地图上的国旗不应该平铺。其他地方有就行了。」<span>用户反馈</span></blockquote>
+  <p>于是 v5 把主图铺旗整个删掉（连同国别轮廓数据）。国旗只做<span class="hl">标注</span>：窗格顶栏、窗格小地图、气泡头像角标、对比卡水印与角标、标题卡右上角。</p>
+  <div class="pair">
+    <figure>
+      <img src="assets/11_对比卡_电比水便宜.jpg" alt="对比卡">
+      <figcaption>versus：左栏中国旗水印 + 角标，右栏欧盟旗</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/16_标题卡_国旗.jpg" alt="标题卡国旗">
+      <figcaption>title：右侧 48×32 小国旗 + 白描边</figcaption>
+    </figure>
+  </div>
+  <p><span class="muted">结论：国旗是「谁在说话 / 谁在对比」的标注，不是地图底纹。底纹会把阵营色、城市点、地形全压住。</span></p>
+
+  <div class="rule"></div>
+
+  <h2><span class="no">05 / 全球段</span>四国窗格轮换</h2>
+  <p>2040 年平价之后（S8）切到全球视角：中国 → 沙特 → 欧盟 → 美国依次发言，窗格分别落在<span class="hl">右下 / 左上 / 右中 / 右上</span>，同一会话内不跳位；双语台词放在窗格下方。</p>
+  <figure>
+    <img src="assets/10_平价之后_全球窗格.jpg" alt="平价之后全球段">
+    <figcaption>全球镜头：只高亮相关阵营；窗格槽位按国家偏好 + 空位动态挑；台词条挂在窗格下方</figcaption>
+  </figure>
+
+  <div class="rule"></div>
+
+  <h2><span class="no">06 / 数据</span>推演和史实分开写</h2>
+  <p>真实基线：EAST 1066 秒、BEST 2027 建成 / 2030 发电、氚许可 110 g、风光装机 18.4 亿千瓦、特高压 46 项、德国 0.40 欧/度与 573 小时负电价、2026.12《自然》14℃ 高压超导。</p>
+  <p>推演估算：Q 曲线、TBR 1.08、¥0.01/度、6.8 亿人——单独标注<span class="hl2">「推演估算 · 非史实」</span>。片尾 `refs` 分三组：真实基线 / 推演估算 / 说明。</p>
+  <figure>
+    <img src="assets/15_片尾_文献.jpg" alt="片尾文献">
+    <figcaption>片尾：真实基线、推演估算、说明分列；角色全员虚构匿名</figcaption>
+  </figure>
+
+  <div class="rule"></div>
+
+  <h2><span class="no">07 / 工程</span>改一行时间线，重算一万帧</h2>
+  <table>
+    <tr><th>指标</th><th>数字</th></tr>
+    <tr><td>总帧数</td><td><b>10800</b> 帧（360s × 30fps）</td></tr>
+    <tr><td>4 进程逐帧截图</td><td><b>476 秒</b>（约 1.1 帧/秒/进程）</td></tr>
+    <tr><td>含封装总耗时</td><td><b>15 分 37 秒</b></td></tr>
+    <tr><td>示意层</td><td><b>16 条</b> / 15 种面板函数</td></tr>
+    <tr><td>音轨</td><td><b>360s 循环</b>（原曲 0–225s + 89–224s），mean −15.4 dB</td></tr>
+    <tr><td>成片</td><td><b>1280×720 / 30fps</b>，78.5 MB</td></tr>
+  </table>
+  <p>验收靠两件小工具：<span class="muted">capture.py</span> 按秒抽帧，<span class="muted">sheet.py</span> 拼成 3 列或 4 列拼图，一眼看完整段。再加上 <span class="hl">--start / --end</span> 片段渲染——先出 38 秒样板段给用户确认，再铺全篇。全片重渲要 15 分钟，不该用来试错。</p>
+
+  <div class="rule"></div>
+
+  <h2><span class="no">08 / 复盘</span>学到的事</h2>
+  <ul>
+    <li><b>剧本第一</b>：flag → 回旋镖、硬数字、中外对撞，三条练熟就立得住。</li>
+    <li><b>示意层是剧本的一部分</b>：台词点名什么，画面就演示什么；没有演示的台词不如删。</li>
+    <li><b>先样板，再全篇</b>：样板段 3 分钟，全片 15 分钟，把「试错」和「重渲」分开。</li>
+    <li><b>国旗只做标注</b>：窗格、徽章、卡片、小地图；主地图不铺旗。</li>
+    <li><b>先讨论再动手</b>：包装、镜头、时长大改，先对方案。</li>
+  </ul>
+
+  <div class="end">
+    <strong>EP02 人造太阳 v5</strong> · 6:00 · 1280×720 / 30fps · H.264 + AAC 48kHz 立体声<br>
+    全部画面由代码逐帧生成 · 角色均为虚构 · 推演数据为估算，不代表真实预测<br>
+    工具链：HTML Canvas → Playwright → ffmpeg ｜ Skill：geo-sim-video
+  </div>
+
+</div>
+</body>
+</html>

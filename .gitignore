@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+
+# 构建与渲染产物
+build/
+output/
+bin/
+audio_ref/
+frames/
+node_modules/
+
+# 编辑器 / 本地备份
+*.bak
+*.bak_*
+*.log
+.vscode/
+.idea/
